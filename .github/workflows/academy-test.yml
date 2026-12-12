@@ -1,0 +1,58 @@
+# Following 4 lines triggers the CI/CD workflow on every push / code commit to ‘main branch’
+on:
+  push:
+    branches:
+      - 'master'
+
+# the top-most component is ‘jobs’ and workflow steps goes under this
+jobs:
+   # ‘test-setup’ is the job name and job name could be any valid name 
+   test-setup:
+     #  Use ubuntu-latest OS image on the GitHub hosted runner
+     runs-on: ubuntu-latest
+
+     defaults:
+      run:
+        working-directory: ./hello-world
+
+
+     #  Do the following using different steps
+     #  o  Checkout the repo or source code (eg a hello world python app)
+     #  o  Setup Docker, Python and PyTest
+     #  o  Run pytests against the source code
+     #  o  Create the docker image for the application
+     
+
+     #  Step 1 - Checkout the source code of the current repository from which this workflow runs	
+     #  actions/checkout@v3 is a github plugin which is provided by the github community to checkout the source code	
+     steps:
+     - name: Checkout repo
+       uses: actions/checkout@v3
+
+      #  Step 2 – Install python and pip
+      #  actions/setup-python@v3 is a github plugin which is provided by the github community to install the python and it’s components like pip
+     - uses: actions/setup-python@v3
+       with:
+         python-version: 3.12
+
+      #  Step 3 – Install application dependencies through pip
+      #  pip install will install all the packages from requirements.txt 
+
+     - name: Install applications dependencies
+       run: |
+         python -m pip install --upgrade pip
+         python -m pip install -r requirements.txt
+         python -m pip install --upgrade pytest
+
+     #  Step 4 – Run python tests which were written in test-hello-app.py
+     - name: Run pytests 
+       run:  python -m pytest
+
+     # Step 5 – Setup docker and create the docker image.  Create the image with tag python-app
+     - name:  setup docker
+       uses: docker/setup-buildx-action@v4
+
+     - name: create-docker-image
+       run:  |
+         docker build -t python-app:1 .
+         docker run python-app:1
