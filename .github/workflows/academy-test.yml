@@ -1,4 +1,4 @@
-# Following 4 lines triggers the CI/CD workflow on every push / code commit to ‘main branch’
+# Following 4 lines triggers the CI/CD workflow on every push / code commit to main branch
 on:
   push:
     branches:
