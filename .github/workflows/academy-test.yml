@@ -2,7 +2,7 @@
 on:
   push:
     branches:
-      - 'master'
+      - 'main'
 
 # the top-most component is ‘jobs’ and workflow steps goes under this
 jobs:
@@ -10,11 +10,6 @@ jobs:
    test-setup:
      #  Use ubuntu-latest OS image on the GitHub hosted runner
      runs-on: ubuntu-latest
-
-     defaults:
-      run:
-        working-directory: ./hello-world
-
 
      #  Do the following using different steps
      #  o  Checkout the repo or source code (eg a hello world python app)
